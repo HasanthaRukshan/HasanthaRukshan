@@ -77,13 +77,20 @@ I'm a DevOps engineer from Sri Lanka 🇱🇰. I build and run cloud infrastruct
 
 ---
 
-### ✍️ Recent writing
+### ✍️ Recent writing & videos
 
-- [Docker – Containerizing a Static HTML Page With NGINX](https://youtube.com/@TechWithTiniTone) (video)
-- Docker – WordPress With NGINX & SSL
-- Docker – Static HTML Page With NGINX & SSL
-- Docker – Basic Docker Commands
-- Docker – Introduction & Install on Ubuntu 22.04
+**Videos**
+- ▶️ [Docker – Containerizing a Static HTML Page With NGINX](https://www.youtube.com/watch?v=gDAEixhkDSI)
+- ▶️ [Docker – Installing on Ubuntu 22.04](https://www.youtube.com/watch?v=Sg9uW0W-Xag)
+- ▶️ [How to Create an AWS Account (Sinhala)](https://www.youtube.com/watch?v=zBrj8P_cecQ)
+
+**Blog posts**
+- [Docker – WordPress With NGINX & SSL](https://tech-with-tinitone.blogspot.com/2024/05/docker-wordpress-with-nginx-ssl.html)
+- [Docker – Static HTML Page With NGINX & SSL](https://tech-with-tinitone.blogspot.com/2024/04/docker-static-html-page-with-nginx-ssl.html)
+- [Docker – Static HTML Page With NGINX](https://tech-with-tinitone.blogspot.com/2024/04/docker-static-html-page-with-nginx.html)
+- [Docker – Basic Docker Commands](https://tech-with-tinitone.blogspot.com/2024/03/docker-basic-docker-commands.html)
+- [Docker – Installing On Ubuntu 22.04](https://tech-with-tinitone.blogspot.com/2024/02/docker-installing-on-ubuntu-2204.html)
+- [Docker – Introduction](https://tech-with-tinitone.blogspot.com/2024/02/docker-introduction.html)
 
 ➡️ All posts: **[tech-with-tinitone.blogspot.com](https://tech-with-tinitone.blogspot.com)**
 
