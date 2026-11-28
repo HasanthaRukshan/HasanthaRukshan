@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Hasantha Rukshan · Senior DevOps Engineer</title>
+<meta name="description" content="Hasantha Rukshan, Senior DevOps Engineer at GovTech Sri Lanka. AWS, Kubernetes (EKS), Terraform, ArgoCD and CI/CD.">
+<meta property="og:title" content="Hasantha Rukshan · Senior DevOps Engineer">
+<meta property="og:description" content="AWS, Kubernetes, Terraform, ArgoCD and CI/CD. Based in Sri Lanka.">
+<meta property="og:image" content="assets/hasantha-portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2322d3a6'/><text x='50' y='66' font-size='46' text-anchor='middle' font-family='monospace' font-weight='700' fill='%23041512'>&gt;_</text></svg>">
+<style>
+  :root {
+    --bg: #070b10;
+    --bg-2: #0c121a;
+    --card: #0f1620;
+    --card-2: #131c28;
+    --line: #1c2735;
+    --line-2: #263445;
+    --text: #e4ebf3;
+    --muted: #8a9aae;
+    --dim: #5b6b80;
+    --green: #22d3a6;
+    --blue: #60a5fa;
+    --amber: #fbbf24;
+    --purple: #c084fc;
+    --red: #f87171;
+    --ink: #04140f;
+    --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(34, 211, 166, .10), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(96, 165, 250, .07), transparent 60%),
+      var(--bg);
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); }
+  .g { color: var(--green); } .b { color: var(--blue); } .a { color: var(--amber); } .pu { color: var(--purple); } .d { color: var(--dim); }
+
+  /* status bar */
+  .statusbar { border-bottom: 1px solid var(--line); background: #05080c; font: 12px/1 var(--mono); color: var(--muted); }
+  .statusbar .wrap { display: flex; gap: 22px; align-items: center; height: 30px; overflow: hidden; white-space: nowrap; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 7px; box-shadow: 0 0 0 0 rgba(34,211,166,.6); animation: ping 2s infinite; vertical-align: 1px; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(34,211,166,.55); } 70% { box-shadow: 0 0 0 7px rgba(34,211,166,0); } 100% { box-shadow: 0 0 0 0 rgba(34,211,166,0); } }
+  @media (max-width: 700px) { .statusbar .hide-sm { display: none; } }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(7,11,16,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+  .brand { font-family: var(--mono); font-weight: 700; color: var(--text); font-size: 15px; }
+  .brand:hover { text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); font: 13px var(--mono); padding: 6px 10px; border-radius: 7px; }
+  nav ul a:hover { color: var(--text); background: var(--card); text-decoration: none; }
+  @media (max-width: 860px) { nav ul { display: none; } }
+
+  /* hero */
+  .hero { padding: 76px 0 56px; display: grid; grid-template-columns: 1fr auto; gap: 56px; align-items: center; }
+  .prompt { font: 14px var(--mono); color: var(--muted); margin: 0 0 18px; }
+  .prompt .cmd { color: var(--text); }
+  .caret { display: inline-block; width: 8px; height: 16px; background: var(--green); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  h1 { font-size: clamp(42px, 6.4vw, 66px); line-height: 1.02; margin: 0 0 18px; letter-spacing: -0.025em; }
+  h1 .hl { background: linear-gradient(90deg, var(--green), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .role { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); margin: 0 0 26px; max-width: 40ch; }
+  .role strong { color: var(--text); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
+  .chip { font: 12px var(--mono); padding: 5px 10px; border-radius: 7px; border: 1px solid var(--line-2); background: var(--card); color: var(--muted); }
+  .chip b { color: var(--text); font-weight: 600; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font: 600 14px var(--mono); border: 1px solid var(--line-2); color: var(--text); background: var(--card); transition: border-color .15s, transform .15s; }
+  .btn:hover { text-decoration: none; border-color: var(--green); transform: translateY(-1px); }
+  .btn.primary { background: var(--green); color: var(--ink); border-color: var(--green); }
+  .btn svg { width: 17px; height: 17px; fill: currentColor; }
+
+  .pod { position: relative; width: 290px; }
+  .pod-frame { border: 1px solid var(--line-2); border-radius: 18px; background: var(--card); overflow: hidden; box-shadow: 0 30px 80px -30px rgba(34,211,166,.35); }
+  .pod-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font: 12px var(--mono); color: var(--muted); border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .pod-head .ok { color: var(--green); }
+  .portrait { display: block; width: 100%; height: 340px; object-fit: cover; object-position: 50% 0%; background: var(--bg-2); }
+  .pod-foot { display: grid; grid-template-columns: repeat(3, 1fr); font: 11px var(--mono); border-top: 1px solid var(--line); }
+  .pod-foot div { padding: 9px 12px; color: var(--muted); border-right: 1px solid var(--line); }
+  .pod-foot div:last-child { border-right: 0; }
+  .pod-foot b { display: block; color: var(--text); font-size: 13px; }
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; padding-top: 44px; gap: 34px; }
+    .pod { width: 100%; max-width: 300px; }
+    .portrait { height: 260px; }
+  }
+
+  /* pipeline */
+  .pipeline { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 20px 22px 22px; margin-bottom: 84px; }
+  .pl-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font: 13px var(--mono); color: var(--muted); margin-bottom: 18px; }
+  .pl-head b { color: var(--text); }
+  .stages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; position: relative; }
+  .stage { position: relative; padding: 0 8px; text-align: center; }
+  .stage::before { content: ""; position: absolute; top: 15px; left: -50%; width: 100%; height: 2px; background: var(--green); opacity: .55; z-index: 0; }
+  .stage:first-child::before { display: none; }
+  .stage .node { position: relative; z-index: 1; width: 32px; height: 32px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 2px solid var(--green); color: var(--green); font: 700 14px var(--mono); }
+  .stage.run .node { background: var(--green); color: var(--ink); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,211,166,.6); } 70% { box-shadow: 0 0 0 12px rgba(34,211,166,0); } 100% { box-shadow: 0 0 0 0 rgba(34,211,166,0); } }
+  .stage .nm { font: 600 13px var(--mono); color: var(--text); line-height: 1.35; }
+  .stage .yr { font: 11px var(--mono); color: var(--dim); margin-top: 3px; }
+  @media (max-width: 760px) {
+    .stages { grid-template-columns: 1fr; gap: 14px; }
+    .stage { display: grid; grid-template-columns: 32px 1fr; gap: 0 14px; text-align: left; padding: 0; }
+    .stage::before { top: -14px; left: 15px; width: 2px; height: 14px; }
+    .stage .node { margin: 0; grid-row: span 2; }
+  }
+
+  /* sections */
+  section { padding: 16px 0 84px; scroll-margin-top: 70px; }
+  .sh { font: 14px var(--mono); color: var(--muted); margin: 0 0 10px; }
+  .sh .g { font-weight: 700; }
+  .lead { font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; margin: 0 0 34px; font-weight: 700; letter-spacing: -0.015em; max-width: 28ch; }
+
+  /* about */
+  .about-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start; }
+  .about-grid p { color: var(--muted); margin: 0 0 16px; font-size: 17px; }
+  .about-grid p strong { color: var(--text); }
+  .hero > *, .about-grid > *, .two > *, .grid2 > *, .grid3 > * { min-width: 0; }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+  .file { border: 1px solid var(--line); border-radius: 14px; background: #060a0f; overflow: hidden; }
+  .file-tab { display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: var(--bg-2); border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--muted); }
+  .file-tab i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); display: inline-block; }
+  .file-tab span { margin-left: 6px; }
+  .file pre { margin: 0; padding: 16px 18px; font: 13px/1.75 var(--mono); color: #c9d4e0; overflow-x: auto; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .stat .lbl { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--dim); }
+  .stat b { display: block; font: 700 28px var(--mono); color: var(--text); margin: 2px 0; }
+  .stat .bar { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: 8px; }
+  .stat .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--blue)); }
+  @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+
+  /* experience: git log */
+  .log { list-style: none; margin: 0; padding: 0; position: relative; }
+  .log::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--green), var(--line) 30%); }
+  .log > li { position: relative; padding: 0 0 26px 36px; }
+  .log > li::before { content: ""; position: absolute; left: 0; top: 18px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--green); }
+  .log > li.head::before { background: var(--green); box-shadow: 0 0 0 5px rgba(34,211,166,.2); }
+  .commit { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 18px 20px; transition: border-color .15s; }
+  .commit:hover { border-color: var(--line-2); }
+  .c-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font: 12px var(--mono); color: var(--dim); margin-bottom: 6px; }
+  .ref { font: 11px var(--mono); padding: 2px 8px; border-radius: 6px; border: 1px solid; }
+  .ref.headref { color: var(--green); border-color: rgba(34,211,166,.4); background: rgba(34,211,166,.08); }
+  .ref.tag { color: var(--amber); border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.07); }
+  .commit h3 { margin: 0; font-size: 19px; }
+  .commit .co { color: var(--blue); font: 600 14px var(--mono); margin: 2px 0 10px; }
+  .commit .co span { color: var(--dim); font-weight: 400; }
+  .commit p { margin: 0; color: var(--muted); }
+  .commit ul { margin: 0; padding-left: 0; list-style: none; color: var(--muted); }
+  .commit ul li { position: relative; padding-left: 20px; margin: 4px 0; }
+  .commit ul li::before { content: "+"; position: absolute; left: 0; color: var(--green); font: 700 14px var(--mono); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tg { font: 12px var(--mono); padding: 3px 9px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line); color: var(--muted); }
+
+  /* skills */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: var(--line-2); }
+  .card h3 { margin: 0 0 4px; font-size: 16px; }
+  .card .kind { font: 12px var(--mono); color: var(--dim); display: block; margin-bottom: 12px; }
+  .card .kind b { color: var(--purple); font-weight: 400; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .tags .tg { color: var(--text); }
+  @media (max-width: 900px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+
+  /* certs table */
+  .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .tbl { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); }
+  .tbl-cmd { padding: 11px 16px; font: 13px var(--mono); color: var(--muted); background: var(--bg-2); border-bottom: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font: 600 11px var(--mono); color: var(--dim); letter-spacing: .08em; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.n { font-weight: 600; }
+  td.i { color: var(--muted); }
+  td.y { font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+  @media (max-width: 560px) { th.i, td.i { display: none; } }
+  .edu { margin-bottom: 14px; }
+  .edu h3 { margin: 0 0 4px; font-size: 16px; }
+
+  /* writing */
+  a.card { display: block; color: var(--text); }
+  a.card:hover { text-decoration: none; border-color: var(--green); transform: translateY(-2px); }
+  a.card h3 { margin: 0; font-size: 16px; }
+  .k-vid { color: var(--red); } .k-blog { color: var(--amber); }
+
+  /* contact */
+  .contact { border: 1px solid var(--line); border-radius: 20px; background: var(--card); overflow: hidden; margin-bottom: 72px; }
+  .contact .file-tab { border-radius: 0; }
+  .contact-body { text-align: center; padding: 52px 24px 56px; }
+  .contact .lead { margin: 0 auto 12px; }
+  .contact p { color: var(--muted); margin: 0 0 26px; }
+  .contact .btns { justify-content: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--dim); font: 12px var(--mono); background: #05080c; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="wrap">
+    <span><span class="dot"></span>all systems operational</span>
+    <span>region: <span class="g">ap-south-lk</span></span>
+    <span class="hide-sm">env: <span class="a">production</span></span>
+    <span class="hide-sm">uptime: <span class="g">4y+</span></span>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="g">hasantha</span><span class="d">@</span>devops<span class="d">:</span><span class="b">~</span><span class="d">$</span></a>
+    <ul>
+      <li><a href="#about">about</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#certs">certs</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#writing">writing</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+    <div>
+      <p class="prompt"><span class="g">$</span> <span class="cmd" id="typed">kubectl get engineer hasantha</span><span class="caret"></span></p>
+      <h1>Hasantha<br><span class="hl">Rukshan</span></h1>
+      <p class="role"><strong>Senior DevOps Engineer</strong> at GovTech Sri Lanka. I design and run <strong>AWS infrastructure</strong>, <strong>Kubernetes platforms</strong> and <strong>CI/CD pipelines</strong> for production systems.</p>
+      <div class="chips">
+        <span class="chip"><b>AWS</b> · EKS</span>
+        <span class="chip"><b>Kubernetes</b> · ArgoCD</span>
+        <span class="chip"><b>Terraform</b></span>
+        <span class="chip"><b>Jenkins</b> · GitLab CI</span>
+        <span class="chip"><b>Prometheus</b> · Grafana · Loki</span>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/hasantha-rukshan/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="https://github.com/HasanthaRukshan" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://tech-with-tinitone.blogspot.com" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v2H4zm0 4h16v2H4zm0 4h10v2H4zm0 4h16v2H4z"/></svg>
+          Blog
+        </a>
+      </div>
+    </div>
+
+    <div class="pod">
+      <div class="pod-frame">
+        <div class="pod-head"><span>pod/hasantha-rukshan</span><span class="ok"><span class="dot"></span>Running</span></div>
+        <img class="portrait" src="assets/hasantha-portrait.jpg" alt="Hasantha Rukshan in a dark suit" width="290" height="340">
+        <div class="pod-foot">
+          <div>READY<b>1/1</b></div>
+          <div>NODE<b>govtech</b></div>
+          <div>AGE<b>4y+</b></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="pipeline" aria-label="Career pipeline">
+    <div class="pl-head"><span><span class="g">●</span> pipeline <b>career/main</b> · #2026</span><span>6 stages · <span class="g">5 passed</span> · <span class="a">1 running</span></span></div>
+    <div class="stages">
+      <div class="stage"><div class="node">✓</div><div class="nm">Network Ops</div><div class="yr">2021</div></div>
+      <div class="stage"><div class="node">✓</div><div class="nm">Trainee DevOps</div><div class="yr">2022</div></div>
+      <div class="stage"><div class="node">✓</div><div class="nm">Associate DevOps</div><div class="yr">2022</div></div>
+      <div class="stage"><div class="node">✓</div><div class="nm">DevOps Engineer</div><div class="yr">2023</div></div>
+      <div class="stage"><div class="node">✓</div><div class="nm">DevOps Engineer</div><div class="yr">2024</div></div>
+      <div class="stage run"><div class="node">▶</div><div class="nm">Senior DevOps</div><div class="yr">2026 → now</div></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <p class="sh"><span class="g">$</span> cat about.md</p>
+    <p class="lead">About Me</p>
+    <div class="about-grid">
+      <div>
+        <p>I'm a <strong>Senior DevOps Engineer at GovTech Sri Lanka</strong>, with more than four years in DevOps engineering. I've designed production infrastructure on <strong>AWS</strong>, built and run <strong>EKS</strong> and standalone Kubernetes clusters, and set up continuous delivery with <strong>ArgoCD</strong>, <strong>Jenkins</strong> and <strong>GitLab CI/CD</strong>.</p>
+        <p>I care about systems you can see into. I've built monitoring with <strong>Prometheus and Grafana</strong>, centralized logging with <strong>Loki</strong>, and automated cost savings for non-production AWS environments. I also mentor junior DevOps engineers.</p>
+        <p>I started in <strong>network operations</strong>, and I hold a <strong>BSc (Hons) in Computer Networks &amp; Security</strong>. That background still shapes how I work: start from the network, keep things reliable, and automate anything done twice. I share what I learn on my blog, <a href="https://tech-with-tinitone.blogspot.com" target="_blank" rel="noopener">Tech With TiniTone</a>, and on <a href="https://youtube.com/@TechWithTiniTone" target="_blank" rel="noopener">YouTube</a>.</p>
+      </div>
+      <div class="file">
+        <div class="file-tab"><i></i><i></i><i></i><span>profile.yaml</span></div>
+<pre><span class="b">apiVersion</span>: people/v1
+<span class="b">kind</span>: <span class="a">DevOpsEngineer</span>
+<span class="b">metadata</span>:
+  <span class="b">name</span>: hasantha-rukshan
+  <span class="b">labels</span>:
+    <span class="b">location</span>: sri-lanka
+    <span class="b">level</span>: senior
+<span class="b">spec</span>:
+  <span class="b">employer</span>: GovTech Sri Lanka
+  <span class="b">clouds</span>: [<span class="g">aws</span>, <span class="g">gcp</span>, <span class="g">azure</span>]
+  <span class="b">orchestration</span>: [<span class="g">kubernetes</span>, <span class="g">eks</span>, <span class="g">docker-swarm</span>]
+  <span class="b">gitops</span>: <span class="g">argocd</span>
+  <span class="b">iac</span>: <span class="g">terraform</span>
+  <span class="b">ci</span>: [<span class="g">jenkins</span>, <span class="g">gitlab-ci</span>]
+  <span class="b">observability</span>: [<span class="g">prometheus</span>, <span class="g">grafana</span>, <span class="g">loki</span>]
+  <span class="b">languages</span>: [english, sinhala]
+<span class="b">status</span>:
+  <span class="b">phase</span>: <span class="g">Running</span>
+  <span class="b">openToChat</span>: <span class="pu">true</span></pre>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="lbl">experience</div><b>4+ yrs</b><div class="bar"><i style="width:80%"></i></div></div>
+      <div class="stat"><div class="lbl">certifications</div><b>12</b><div class="bar"><i style="width:92%"></i></div></div>
+      <div class="stat"><div class="lbl">clouds</div><b>3</b><div class="bar"><i style="width:70%"></i></div></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <p class="sh"><span class="g">$</span> git log --career --graph</p>
+    <p class="lead">Where I've worked.</p>
+    <ol class="log">
+      <li class="head">
+        <div class="commit">
+          <div class="c-top"><span class="ref headref">HEAD → main</span><span>Jun 2026 – present · Hybrid</span></div>
+          <h3>Senior DevOps Engineer</h3>
+          <div class="co">GovTech Sri Lanka</div>
+          <p>Senior DevOps engineer at GovTech Sri Lanka.</p>
+        </div>
+      </li>
+      <li>
+        <div class="commit">
+          <div class="c-top"><span class="ref tag">tag: healthrecon</span><span>Jun 2024 – Jun 2026 · Remote</span></div>
+          <h3>DevOps Engineer</h3>
+          <div class="co">HealthRecon Connect</div>
+          <ul>
+            <li>Designed and built AWS infrastructure for production applications, and troubleshot networking, security and performance issues.</li>
+            <li>Designed, deployed and managed EKS clusters, and automated Kubernetes deployments with ArgoCD for continuous delivery.</li>
+            <li>Set up Prometheus and Grafana to monitor infrastructure, Kubernetes and applications in real time.</li>
+            <li>Built centralized logging with Grafana and Loki, including log pipelines, dashboards and alerting.</li>
+            <li>Built Jenkins pipelines that cut AWS costs in the DEV, QA and STG environments.</li>
+            <li>Mentored junior DevOps engineers.</li>
+          </ul>
+          <div class="tags"><span class="tg">AWS</span><span class="tg">EKS</span><span class="tg">ArgoCD</span><span class="tg">Prometheus</span><span class="tg">Grafana</span><span class="tg">Loki</span><span class="tg">Jenkins</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="commit">
+          <div class="c-top"><span class="ref tag">tag: kerner-norland</span><span>Jan 2023 – Jun 2024 · Remote</span></div>
+          <h3>DevOps Engineer</h3>
+          <div class="co">Kerner Norland</div>
+          <ul>
+            <li>Designed, built and maintained AWS infrastructure for production applications, with CloudWatch metrics, alarms and dashboards.</li>
+            <li>Installed standalone Kubernetes clusters and designed EKS clusters, with the NGINX Ingress Controller, AWS Load Balancer Controller and ArgoCD.</li>
+            <li>Dockerized production applications and ran Docker Swarm in production.</li>
+            <li>Automated AWS infrastructure with Terraform, and delivery with Jenkins scripted pipelines and GitLab CI/CD.</li>
+            <li>Configured NGINX as a reverse proxy and load balancer, and automated system administration with Bash.</li>
+          </ul>
+          <div class="tags"><span class="tg">AWS</span><span class="tg">Kubernetes</span><span class="tg">Terraform</span><span class="tg">Docker Swarm</span><span class="tg">GitLab CI</span><span class="tg">Jenkins</span><span class="tg">NGINX</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="commit">
+          <div class="c-top"><span class="ref tag">tag: emageia</span><span>Sep 2022 – Dec 2022 · Colombo</span></div>
+          <h3>Associate DevOps Engineer</h3>
+          <div class="co">Emageia</div>
+          <ul>
+            <li>Automated AWS infrastructure with Terraform, and wrote scripts to keep AWS launch templates up to date.</li>
+            <li>Set up Docker and Docker Compose environments for development and QA, running database, MinIO, MailHog and Redis containers.</li>
+            <li>Installed and configured Jenkins as the CI/CD server, and helped the development and operations teams improve their CI/CD workflows.</li>
+            <li>Wrote scripts to provision servers and to automate database backups.</li>
+          </ul>
+          <div class="tags"><span class="tg">Terraform</span><span class="tg">Docker Compose</span><span class="tg">Jenkins</span><span class="tg">NGINX</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="commit">
+          <div class="c-top"><span class="ref tag">tag: emageia</span><span>Feb 2022 – Aug 2022 · Colombo</span></div>
+          <h3>Trainee DevOps Engineer</h3>
+          <div class="co">Emageia</div>
+          <ul>
+            <li>Worked across Red Hat, Ubuntu, CentOS, Fedora and Windows servers.</li>
+            <li>Ran server and application monitoring and capacity planning with Nagios.</li>
+            <li>Wrote shell scripts for automation, supported builds, deployments and production, and managed SSL certificates.</li>
+          </ul>
+          <div class="tags"><span class="tg">Linux</span><span class="tg">Nagios</span><span class="tg">Shell</span><span class="tg">Jira</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="commit">
+          <div class="c-top"><span class="ref tag">tag: scicom</span><span>Aug 2021 – Feb 2022 · Colombo</span></div>
+          <h3>Executive Network Operations (Internship)</h3>
+          <div class="co">Scicom Lanka</div>
+          <ul>
+            <li>Installed, repaired and maintained network, security and voice equipment, and supported PABX systems.</li>
+            <li>Maintained the company's LAN/WAN, internet links and network security.</li>
+            <li>Reported to department heads on system status, disaster recovery and network capacity.</li>
+          </ul>
+          <div class="tags"><span class="tg">LAN/WAN</span><span class="tg">Network Security</span><span class="tg">PABX</span></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills">
+    <p class="sh"><span class="g">$</span> kubectl get skills --all-namespaces</p>
+    <p class="lead">The toolbox.</p>
+    <div class="grid3">
+      <div class="card"><h3>☁️ Cloud</h3><span class="kind">namespace: <b>cloud</b></span><div class="tags"><span class="tg">AWS</span><span class="tg">EKS</span><span class="tg">CloudWatch</span><span class="tg">Google Cloud</span><span class="tg">Microsoft Azure</span></div></div>
+      <div class="card"><h3>📦 Containers</h3><span class="kind">namespace: <b>orchestration</b></span><div class="tags"><span class="tg">Docker</span><span class="tg">Docker Compose</span><span class="tg">Docker Swarm</span><span class="tg">Kubernetes</span><span class="tg">ArgoCD</span><span class="tg">Lens</span></div></div>
+      <div class="card"><h3>🧱 IaC &amp; CI/CD</h3><span class="kind">namespace: <b>delivery</b></span><div class="tags"><span class="tg">Terraform</span><span class="tg">Jenkins</span><span class="tg">GitLab CI/CD</span><span class="tg">Git</span></div></div>
+      <div class="card"><h3>📈 Observability</h3><span class="kind">namespace: <b>monitoring</b></span><div class="tags"><span class="tg">Prometheus</span><span class="tg">Grafana</span><span class="tg">Loki</span><span class="tg">Kibana</span><span class="tg">Nagios</span></div></div>
+      <div class="card"><h3>🐧 Systems &amp; scripting</h3><span class="kind">namespace: <b>systems</b></span><div class="tags"><span class="tg">Ubuntu</span><span class="tg">CentOS / RHEL</span><span class="tg">Windows</span><span class="tg">Bash</span><span class="tg">Python</span><span class="tg">NGINX</span></div></div>
+      <div class="card"><h3>🌐 Networking &amp; security</h3><span class="kind">namespace: <b>network</b></span><div class="tags"><span class="tg">CCNA</span><span class="tg">LAN/WAN</span><span class="tg">Load balancing</span><span class="tg">Reverse proxies</span><span class="tg">SSL/TLS</span></div></div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <p class="sh"><span class="g">$</span> kubectl get certificates</p>
+    <p class="lead">Certifications &amp; education.</p>
+    <div class="two">
+      <div class="tbl">
+        <div class="tbl-cmd"><span class="g">12</span> certificates found</div>
+        <table>
+          <thead><tr><th>NAME</th><th class="i">ISSUER</th><th>YEAR</th></tr></thead>
+          <tbody>
+            <tr><td class="n">AWS Cloud Technical Essentials</td><td class="i">Coursera</td><td class="y">2022</td></tr>
+            <tr><td class="n">OPSWAT Data Transfer Security Associate</td><td class="i">OPSWAT</td><td class="y">2022</td></tr>
+            <tr><td class="n">Oracle Cloud Infrastructure Foundations Associate</td><td class="i">Oracle</td><td class="y">2021</td></tr>
+            <tr><td class="n">NSE 2 Network Security Associate</td><td class="i">Fortinet</td><td class="y">2021</td></tr>
+            <tr><td class="n">NSE 1 Network Security Associate</td><td class="i">Fortinet</td><td class="y">2021</td></tr>
+            <tr><td class="n">Aviatrix Certified Engineer – Multi-Cloud Network Associate</td><td class="i">Aviatrix</td><td class="y">2021</td></tr>
+            <tr><td class="n">HCIA-5G</td><td class="i">Huawei</td><td class="y">2021</td></tr>
+            <tr><td class="n">Python Network Programming for Network Engineers</td><td class="i">Udemy</td><td class="y">2021</td></tr>
+            <tr><td class="n">Linux for Cloud &amp; DevOps Engineers</td><td class="i">Udemy</td><td class="y">2021</td></tr>
+            <tr><td class="n">Cisco Certified Network Associate (CCNA)</td><td class="i">Cisco</td><td class="y">2021</td></tr>
+            <tr><td class="n">Introduction to Cybersecurity</td><td class="i">Cisco Networking Academy</td><td class="y">—</td></tr>
+            <tr><td class="n">Scrum Foundation Professional Certificate</td><td class="i">CertiProf</td><td class="y">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="card edu">
+          <span class="kind">education · <b>degree</b></span>
+          <h3>BSc (Hons) Computer Networks &amp; Security</h3>
+          <p>Wrexham University · 2021 – 2022</p>
+        </div>
+        <div class="card edu">
+          <span class="kind">education · <b>diploma</b></span>
+          <h3>National Diploma in Technology (NDT), Information Technology</h3>
+          <p>Institute of Technology, University of Moratuwa · 2019 – 2022</p>
+        </div>
+        <div class="card edu">
+          <span class="kind">off-duty · <b>sport</b></span>
+          <h3>🏸 Badminton</h3>
+          <p>Runner-up at the Inter-Provincial Badminton Games in 2012 and 2013. I also play cricket and chess.</p>
+        </div>
+        <div class="card edu">
+          <span class="kind">off-duty · <b>tech</b></span>
+          <h3>🤖 Robotics &amp; AI</h3>
+          <p>Took part in UWU Robot Battles 2019.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="sh"><span class="g">$</span> ls ~/projects</p>
+    <p class="lead">University projects.</p>
+    <div class="grid2">
+      <div class="card">
+        <span class="kind">~/projects/<b>medical-help-robot</b></span>
+        <h3>Voice Control Medical Help Robot</h3>
+        <p style="margin-top:8px">A voice-controlled robot that helps older adults with daily tasks. It measures body temperature, blood pressure and heart rate, and has a webcam, reminders, an MP3 player and radio, and an emergency button. It works with a mobile app and a web app.</p>
+      </div>
+      <div class="card">
+        <span class="kind">~/projects/<b>tank-management-indicator</b></span>
+        <h3>Tank Management Indicator</h3>
+        <p style="margin-top:8px">An automated water-tank system that collects level data on its own. It opens the outlet when the tank is full and sounds an alarm if it floods.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing">
+    <p class="sh"><span class="g">$</span> curl -s tech-with-tinitone.blogspot.com | head</p>
+    <p class="lead">Writing &amp; videos.</p>
+    <div class="grid2">
+      <a class="card" href="https://youtube.com/@TechWithTiniTone" target="_blank" rel="noopener"><span class="kind k-vid">▶ video · youtube</span><h3>Docker: Containerizing a Static HTML Page With NGINX</h3></a>
+      <a class="card" href="https://tech-with-tinitone.blogspot.com" target="_blank" rel="noopener"><span class="kind k-blog">✎ post · blog</span><h3>Docker: WordPress With NGINX &amp; SSL</h3></a>
+      <a class="card" href="https://tech-with-tinitone.blogspot.com" target="_blank" rel="noopener"><span class="kind k-blog">✎ post · blog</span><h3>Docker: Static HTML Page With NGINX &amp; SSL</h3></a>
+      <a class="card" href="https://tech-with-tinitone.blogspot.com" target="_blank" rel="noopener"><span class="kind k-blog">✎ post · blog</span><h3>Docker: Static HTML Page With NGINX</h3></a>
+      <a class="card" href="https://tech-with-tinitone.blogspot.com" target="_blank" rel="noopener"><span class="kind k-blog">✎ post · blog</span><h3>Docker: Basic Docker Commands</h3></a>
+      <a class="card" href="https://tech-with-tinitone.blogspot.com" target="_blank" rel="noopener"><span class="kind k-blog">✎ post · blog</span><h3>Docker: Introduction &amp; Install on Ubuntu 22.04</h3></a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div class="file-tab"><i></i><i></i><i></i><span>contact.sh</span></div>
+      <div class="contact-body">
+        <p class="sh"><span class="g">$</span> ./contact.sh --open</p>
+        <p class="lead">Let's build something reliable.</p>
+        <p>I'm always happy to talk cloud, Kubernetes and automation. The quickest way to reach me is LinkedIn.</p>
+        <div class="btns">
+          <a class="btn primary" href="https://www.linkedin.com/in/hasantha-rukshan/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+          <a class="btn" href="https://youtube.com/@TechWithTiniTone" target="_blank" rel="noopener">YouTube channel</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Hasantha Rukshan</span>
+    <span><span class="dot"></span>deployed via GitHub Pages · Sri Lanka</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  (function () {
+    const el = document.getElementById('typed');
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cmds = [
+      'kubectl get engineer hasantha',
+      'terraform plan -out=tfplan',
+      'argocd app sync production',
+      'docker compose up -d',
+      'kubectl rollout status deploy/api'
+    ];
+    let i = 0, j = cmds[0].length, del = true;
+    function tick() {
+      const c = cmds[i];
+      if (del) { j--; if (j <= 0) { del = false; i = (i + 1) % cmds.length; } }
+      else { j++; if (j >= cmds[i].length) { del = true; el.textContent = cmds[i]; return setTimeout(tick, 2200); } }
+      el.textContent = cmds[i].slice(0, Math.max(j, 0));
+      setTimeout(tick, del ? 28 : 60);
+    }
+    setTimeout(tick, 2200);
+  })();
+</script>
+</body>
+</html>
